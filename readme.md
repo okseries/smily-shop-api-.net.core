@@ -82,10 +82,11 @@ Content-Type: application/json
   "telefono": "809-123-4567",
   "correo": "juan@email.com",
   "password": "password123",
-  "direccion": "Calle Principal 123, Santo Domingo",
-  "roleId": 2
+  "direccion": "Calle Principal 123, Santo Domingo"
 }
 ```
+
+> **Nota:** El `roleId` es opcional. Si no se especifica, automáticamente se asigna el rol 2 (Usuario/Cliente) por defecto.
 
 #### Login
 ```http
@@ -211,12 +212,23 @@ export interface Producto {
     generoId: number;
     generoNombre: string;
     tallas?: ProductoTalla[]; // Solo en GET por ID
+    imagenes?: ProductoImagen[]; // Imágenes del producto
 }
 
 export interface ProductoTalla {
     id: number;
     talla: string;
     stock: number;
+}
+
+export interface ProductoImagen {
+    id: number;
+    url: string;
+    altText?: string;
+    esPrincipal: boolean;
+    orden: number;
+    createdAt: Date;
+    productoId: number;
 }
 
 export interface CreateProducto {
@@ -532,6 +544,7 @@ export interface ActualizarEstadoDto {
 - ✅ **Slug**: URLs amigables para SEO
 - ✅ **Tags**: Etiquetas para filtrado y búsqueda
 - ✅ **Tallas**: Información completa de tallas disponibles con stock
+- ✅ **Imágenes**: Galería de imágenes por producto con orden y imagen principal
 - ✅ **Relaciones**: Datos completos de categoría y género
 - ✅ **Validaciones**: Validación de tipos de datos y precisión decimal
 - ✅ **Órdenes**: Sistema completo de gestión de pedidos
@@ -548,8 +561,10 @@ export interface ActualizarEstadoDto {
 ### Autenticación
 - **JWT**: Tokens de autenticación
 - **Roles**: Sistema de roles de usuario
-  - `roleId: 1` - Administrador
-  - `roleId: 2` - Cliente (por defecto para registro)
+  - `roleId: 1` - Admin (Administrador del sistema)
+  - `roleId: 2` - Usuario (Cliente/Usuario estándar) 
+  - `roleId: 3` - Moderador (Permisos intermedios)
+- **Registro**: Asignación automática de rol 2 (Usuario) si no se especifica `roleId`
 - **Seguridad**: Passwords hasheados con BCrypt
 
 ---
@@ -580,6 +595,39 @@ Usar el campo `slug` para crear URLs SEO-friendly:
 - Mostrar tallas disponibles solo en la página de detalle
 - Indicar stock disponible por talla
 - Deshabilitar tallas sin stock
+
+### Gestión de Imágenes
+- **Múltiples Imágenes**: Cada producto puede tener varias imágenes
+- **Imagen Principal**: Una imagen marcada como principal para miniatura
+- **Orden Personalizado**: Las imágenes se ordenan por el campo `orden`
+- **Texto Alternativo**: Soporte para accesibilidad con `altText`
+- **Galería Automática**: Las imágenes se incluyen automáticamente en todas las consultas de productos
+- **Sin CRUD**: Las imágenes se gestionan a nivel de administración, no hay endpoints públicos de creación/edición
+
+#### Estructura de Respuesta
+```json
+{
+  "id": 1,
+  "codigo": "CAM001",
+  "nombre": "Camiseta Básica",
+  "imagenes": [
+    {
+      "id": 1,
+      "url": "https://ejemplo.com/imagen1.jpg",
+      "altText": "Camiseta básica vista frontal",
+      "esPrincipal": true,
+      "orden": 1
+    },
+    {
+      "id": 2,
+      "url": "https://ejemplo.com/imagen2.jpg",
+      "altText": "Camiseta básica vista posterior",
+      "esPrincipal": false,
+      "orden": 2
+    }
+  ]
+}
+```
 
 ### Gestión de Órdenes
 - **Carrito Persistente**: Guardar carrito en localStorage
@@ -635,7 +683,11 @@ Los logs de la aplicación se muestran en la consola durante el desarrollo.
 - [ ] Integración con métodos de pago
 - [ ] Calculadora de envío
 - [ ] Sistema de wishlist/favoritos
+- [ ] **Galería de Imágenes**: Implementar carrusel/slideshow para múltiples imágenes
+- [ ] **Lazy Loading**: Cargar imágenes bajo demanda para mejor rendimiento
+- [ ] **Zoom de Imágenes**: Funcionalidad de zoom en imágenes de producto
+- [ ] **Optimización**: Implementar diferentes tamaños de imagen (thumbnail, medium, full)
 
 ---
 
-*Última actualización: 21 de septiembre, 2024*
+*Última actualización: 21 de septiembre, 2025*

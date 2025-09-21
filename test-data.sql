@@ -51,160 +51,224 @@ INSERT INTO Generos (Nombre) VALUES
 -- INSERTAR PRODUCTOS
 -- ===========================================
 INSERT INTO Productos (Codigo, Nombre, Slug, Descripcion, Precio, Stock, CategoriaId, GeneroId, Tags) VALUES
-('CAM001', 'Camiseta Básica Blanca', 'camiseta-basica-blanca', 'Camiseta de algodón 100% básica en color blanco. Perfecta para uso diario.', 15.99, 100, 1, 1, 'camiseta,basica,algodon,blanca'),
-('CAM002', 'Camiseta Estampada Rock', 'camiseta-estampada-rock', 'Camiseta negra con estampado de banda de rock. Diseño exclusivo.', 24.99, 75, 2, 2, 'camiseta,estampada,rock,negra'),
-('JEAN001', 'Jeans Clásicos Azul', 'jeans-clasicos-azul', 'Jeans de mezclilla azul clásico. Corte recto y comodidad garantizada.', 49.99, 50, 1, 1, 'jeans,mezclilla,azul,clasico'),
-('JEAN002', 'Jeans Slim Fit Negro', 'jeans-slim-fit-negro', 'Jeans ajustados en color negro. Perfectos para ocasiones especiales.', 59.99, 40, 2, 2, 'jeans,slim,negro,ajustado'),
-('VEST001', 'Vestido Elegante Rojo', 'vestido-elegante-rojo', 'Vestido largo elegante en color rojo. Ideal para eventos formales.', 79.99, 25, 1, 1, 'vestido,elegante,rojo,largo'),
-('CHAQ001', 'Chaqueta Cuero Negra', 'chaqueta-cuero-negra', 'Chaqueta de cuero genuino negra. Diseño clásico y duradero.', 129.99, 20, 2, 2, 'chaqueta,cuero,negra,clasica'),
-('ZAP001', 'Zapatillas Deportivas Blancas', 'zapatillas-deportivas-blancas', 'Zapatillas deportivas blancas con tecnología de amortiguación.', 89.99, 60, 4, 3, 'zapatillas,deportivas,blancas,running'),
-('BOL001', 'Bolso de Mano Negro', 'bolso-mano-negro', 'Bolso de mano elegante en color negro. Espacioso y versátil.', 39.99, 35, 3, 1, 'bolso,mano,negro,elegante'),
-('GOR001', 'Gorra Baseball Azul', 'gorra-baseball-azul', 'Gorra de béisbol ajustable en color azul marino.', 19.99, 80, 3, 3, 'gorra,baseball,azul,ajustable'),
-('SUD001', 'Sudadera con Capucha Gris', 'sudadera-capucha-gris', 'Sudadera cómoda con capucha en color gris. Perfecta para el frío.', 34.99, 45, 5, 3, 'sudadera,capucha,gris,comoda'),
-('CAM003', 'Camiseta Polo Azul', 'camiseta-polo-azul', 'Camiseta polo de algodón en color azul. Estilo casual elegante.', 29.99, 55, 2, 2, 'camiseta,polo,azul,algodon'),
-('FAL001', 'Falda Plisada Negra', 'falda-plisada-negra', 'Falda plisada negra de longitud media. Versátil y elegante.', 44.99, 30, 1, 1, 'falda,plisada,negra,media'),
-('PAN001', 'Pantalón Chino Beige', 'pantalon-chino-beige', 'Pantalón chino en color beige. Cómodo y versátil.', 39.99, 40, 2, 2, 'pantalon,chino,beige,comodo'),
-('BLU001', 'Blusa de Seda Rosa', 'blusa-seda-rosa', 'Blusa elegante de seda en color rosa. Perfecta para ocasiones especiales.', 54.99, 25, 1, 1, 'blusa,seda,rosa,elegante'),
-('TEN001', 'Tenis Casual Blanco', 'tenis-casual-blanco', 'Tenis casuales blancos con diseño moderno.', 69.99, 50, 4, 3, 'tenis,casual,blanco,moderno');
+('BER001', 'Bermudas', 'bermudas-casual', 'Bermudas cómodas para uso casual', 1000, 5, 2, 2, 'bermudas,casual,hombre'),
+('PANT001', 'Pantalón Corto de botones', 'pantalon-corto-botones', 'Pantalón corto elegante con botones', 600, 48, 2, 1, 'pantalon,corto,botones,elegante'),
+('JEAN001', 'Pantalón corto jeans', 'pantalon-corto-jeans', 'Pantalón corto de mezclilla azul', 600, 7, 2, 1, 'jeans,corto,mezclilla'),
+('PANT002', 'Pantalon negro largo', 'pantalon-negro-largo', 'Pantalón largo negro formal', 650, 12, 2, 2, 'pantalon,negro,largo,formal'),
+('ENT001', 'Enterizo Corto', 'enterizo-corto-casual', 'Enterizo corto para ocasiones casuales', 600, 20, 1, 1, 'enterizo,corto,casual'),
+('CONJ001', 'Conjunto', 'conjunto-completo', 'Conjunto completo de dos piezas', 650, 24, 1, 1, 'conjunto,set,completo'),
+('ENT002', 'Enterizo Largo', 'enterizo-largo-elegante', 'Enterizo largo para ocasiones especiales', 600, 24, 1, 1, 'enterizo,largo,elegante'),
+('BLU001', 'Blusa con Diamante', 'blusa-con-diamante', 'Blusa elegante decorada con diamantes', 350, 12, 1, 1, 'blusa,diamante,elegante'),
+('TOP001', 'top con Diamantes', 'top-diamantes-brillante', 'Top brillante con detalles de diamantes', 350, 10, 1, 1, 'top,diamantes,brillante'),
+('BLU002', 'Blusa jeans con flores', 'blusa-jeans-flores', 'Blusa de mezclilla con estampado floral', 350, 12, 1, 1, 'blusa,jeans,flores'),
+('BLU003', 'Blusa muñequito', 'blusa-munequito', 'Blusa con estampado de muñequito', 350, 12, 1, 1, 'blusa,munequito,estampado'),
+('TOP002', 'top Jeans efecto tornasol', 'top-jeans-tornasol', 'Top de mezclilla con efecto tornasol', 350, 14, 1, 1, 'top,jeans,tornasol'),
+('TOP003', 'top jeans tipo Flor', 'top-jeans-flor', 'Top de mezclilla con diseño floral', 350, 4, 1, 1, 'top,jeans,flor'),
+('TOP004', 'top malla engomada', 'top-malla-engomada', 'Top de malla con acabado engomado', 350, 26, 1, 1, 'top,malla,engomado'),
+('TOP005', 'Top sin costuras', 'top-sin-costuras', 'Top cómodo sin costuras visibles', 250, 0, 1, 1, 'top,sin-costuras,comodo'),
+('COR001', 'Corset', 'corset-clasico', 'Corset clásico ajustable', 200, 64, 1, 1, 'corset,clasico,ajustable'),
+('TOP006', 'Top con diseño', 'top-con-diseno', 'Top con diseño moderno y atractivo', 350, 2, 1, 1, 'top,diseno,moderno'),
+('BRA001', 'Bra set animal print', 'bra-set-animal-print', 'Conjunto de bra con estampado animal', 400, 8, 3, 1, 'bra,set,animal-print'),
+('BRA002', 'Bra set transparente', 'bra-set-transparente', 'Conjunto de bra con material transparente', 400, 6, 3, 1, 'bra,set,transparente'),
+('TOP007', 'Top Doble forro', 'top-doble-forro', 'Top con doble forro para mayor comodidad', 300, 55, 1, 1, 'top,doble-forro,comodo'),
+('BRA003', 'Bra set V', 'bra-set-v', 'Conjunto de bra con escote en V', 400, 6, 3, 1, 'bra,set,escote-v'),
+('COR002', 'Corset Mis', 'corset-mis', 'Corset Miss con diseño especial', 400, 25, 1, 1, 'corset,miss,especial'),
+('PANT003', 'Panti victorias secret', 'panti-victorias-secret', 'Panti estilo Victoria''s Secret', 150, 49, 3, 1, 'panti,victorias-secret,intimo'),
+('POLO001', 'Polos T-shirt en algodón seco', 'polo-algodon-seco', 'Polo T-shirt de algodón seco transpirable', 350, 61, 2, 3, 'polo,algodon,seco,transpirable'),
+('TOP008', 'top descontado', 'top-descontado', 'Top con descuento especial', 250, 11, 1, 1, 'top,descuento,oferta'),
+('TOP009', 'Top tipo bra', 'top-tipo-bra', 'Top estilo bra deportivo', 250, 94, 1, 1, 'top,bra,deportivo'),
+('TOP010', 'top reductor', 'top-reductor', 'Top con efecto reductor', 300, 3, 1, 1, 'top,reductor,moldeador'),
+('TOP011', 'Top Fashion', 'top-fashion', 'Top fashion moderno', 250, 13, 1, 1, 'top,fashion,moderno'),
+('TOP012', 'Top sweet baby', 'top-sweet-baby', 'Top con estampado sweet baby', 250, 3, 1, 1, 'top,sweet,baby'),
+('TOP013', 'Top con flores', 'top-con-flores', 'Top decorado con flores', 350, 5, 1, 1, 'top,flores,floral');
 
 -- ===========================================
 -- INSERTAR TALLAS PARA PRODUCTOS
 -- ===========================================
--- Tallas para Camiseta Básica Blanca (ID: 1)
+-- Tallas para Bermudas (ID: 1)
 INSERT INTO ProductoTallas (ProductoId, Talla, Stock) VALUES
-(1, 'XS', 10), (1, 'S', 20), (1, 'M', 30), (1, 'L', 25), (1, 'XL', 15);
+(1, 'S', 1), (1, 'M', 2), (1, 'L', 2);
 
--- Tallas para Camiseta Estampada Rock (ID: 2)
+-- Tallas para Pantalón Corto de botones (ID: 2)
 INSERT INTO ProductoTallas (ProductoId, Talla, Stock) VALUES
-(2, 'S', 15), (2, 'M', 25), (2, 'L', 20), (2, 'XL', 15);
+(2, 'XS', 10), (2, 'S', 12), (2, 'M', 15), (2, 'L', 11);
 
--- Tallas para Jeans Clásicos Azul (ID: 3)
+-- Tallas para Pantalón corto jeans (ID: 3)
 INSERT INTO ProductoTallas (ProductoId, Talla, Stock) VALUES
-(3, '28', 5), (3, '30', 10), (3, '32', 15), (3, '34', 12), (3, '36', 8);
+(3, 'XS', 1), (3, 'S', 2), (3, 'M', 2), (3, 'L', 2);
 
--- Tallas para Jeans Slim Fit Negro (ID: 4)
+-- Tallas para Pantalon negro largo (ID: 4)
 INSERT INTO ProductoTallas (ProductoId, Talla, Stock) VALUES
-(4, '28', 4), (4, '30', 8), (4, '32', 12), (4, '34', 10), (4, '36', 6);
+(4, 'S', 3), (4, 'M', 4), (4, 'L', 3), (4, 'XL', 2);
 
--- Tallas para Vestido Elegante Rojo (ID: 5)
+-- Tallas para Enterizo Corto (ID: 5)
 INSERT INTO ProductoTallas (ProductoId, Talla, Stock) VALUES
-(5, 'XS', 3), (5, 'S', 7), (5, 'M', 8), (5, 'L', 5), (5, 'XL', 2);
+(5, 'XS', 4), (5, 'S', 6), (5, 'M', 6), (5, 'L', 4);
 
--- Tallas para Chaqueta Cuero Negra (ID: 6)
+-- Tallas para Conjunto (ID: 6)
 INSERT INTO ProductoTallas (ProductoId, Talla, Stock) VALUES
-(6, 'S', 4), (6, 'M', 6), (6, 'L', 6), (6, 'XL', 4);
+(6, 'S', 6), (6, 'M', 8), (6, 'L', 6), (6, 'XL', 4);
 
--- Tallas para Zapatillas Deportivas Blancas (ID: 7)
+-- Tallas para Enterizo Largo (ID: 7)
 INSERT INTO ProductoTallas (ProductoId, Talla, Stock) VALUES
-(7, '36', 5), (7, '37', 8), (7, '38', 10), (7, '39', 12), (7, '40', 10), (7, '41', 8), (7, '42', 7);
+(7, 'XS', 6), (7, 'S', 8), (7, 'M', 6), (7, 'L', 4);
 
--- Tallas para Bolso de Mano Negro (ID: 8) - Sin tallas específicas
-INSERT INTO ProductoTallas (ProductoId, Talla, Stock) VALUES (8, 'Única', 35);
-
--- Tallas para Gorra Baseball Azul (ID: 9) - Sin tallas específicas
-INSERT INTO ProductoTallas (ProductoId, Talla, Stock) VALUES (9, 'Única', 80);
-
--- Tallas para Sudadera con Capucha Gris (ID: 10)
+-- Tallas para productos one-size (ID: 8-30)
 INSERT INTO ProductoTallas (ProductoId, Talla, Stock) VALUES
-(10, 'S', 8), (10, 'M', 12), (10, 'L', 15), (10, 'XL', 10);
+(8, 'Única', 12), (9, 'Única', 10), (10, 'Única', 12), (11, 'Única', 12),
+(12, 'Única', 14), (13, 'Única', 4), (14, 'Única', 26), (15, 'Única', 0),
+(16, 'Única', 64), (17, 'Única', 2), (18, 'Única', 8), (19, 'Única', 6),
+(20, 'Única', 55), (21, 'Única', 6), (22, 'Única', 25), (23, 'Única', 49),
+(24, 'Única', 61), (25, 'Única', 11), (26, 'Única', 94), (27, 'Única', 3),
+(28, 'Única', 13), (29, 'Única', 3), (30, 'Única', 5);
 
--- Tallas para Camiseta Polo Azul (ID: 11)
-INSERT INTO ProductoTallas (ProductoId, Talla, Stock) VALUES
-(11, 'S', 10), (11, 'M', 15), (11, 'L', 18), (11, 'XL', 12);
+-- ===========================================
+-- INSERTAR IMÁGENES DE PRODUCTOS
+-- ===========================================
+INSERT INTO ProductoImagenes (ProductoId, Url, AltText, EsPrincipal, Orden, CreatedAt) VALUES
+-- Bermudas (ID: 1)
+(1, 'https://res.cloudinary.com/duy4vkzet/image/upload/v1755012380/kmn0y3ku7chkbvnt95d1.jpg', 'Bermudas casuales cómodas', 1, 1, '2024-03-20 10:30:00'),
 
--- Tallas para Falda Plisada Negra (ID: 12)
-INSERT INTO ProductoTallas (ProductoId, Talla, Stock) VALUES
-(12, 'XS', 5), (12, 'S', 8), (12, 'M', 10), (12, 'L', 7);
+-- Pantalón corto jeans (ID: 3)  
+(3, 'https://res.cloudinary.com/duy4vkzet/image/upload/v1755011409/oi2zaxuko8fbrumcnmyb.jpg', 'Pantalón corto de mezclilla', 1, 1, '2024-03-20 10:30:00'),
 
--- Tallas para Pantalón Chino Beige (ID: 13)
-INSERT INTO ProductoTallas (ProductoId, Talla, Stock) VALUES
-(13, '28', 6), (13, '30', 8), (13, '32', 12), (13, '34', 10), (13, '36', 4);
+-- top con Diamantes (ID: 9)
+(9, 'https://res.cloudinary.com/duy4vkzet/image/upload/v1755268549/rqepbai7xsve5vssxwbi.jpg', 'Top brillante con diamantes', 1, 1, '2024-03-20 10:30:00'),
 
--- Tallas para Blusa de Seda Rosa (ID: 14)
-INSERT INTO ProductoTallas (ProductoId, Talla, Stock) VALUES
-(14, 'XS', 4), (14, 'S', 7), (14, 'M', 8), (14, 'L', 6);
+-- top Jeans efecto tornasol (ID: 12)
+(12, 'https://res.cloudinary.com/duy4vkzet/image/upload/v1754931154/hjroal60lashml6flfcb.jpg', 'Top de mezclilla con efecto tornasol', 1, 1, '2024-03-20 10:30:00'),
 
--- Tallas para Tenis Casual Blanco (ID: 15)
-INSERT INTO ProductoTallas (ProductoId, Talla, Stock) VALUES
-(15, '36', 6), (15, '37', 8), (15, '38', 10), (15, '39', 12), (15, '40', 8), (15, '41', 6);
+-- top jeans tipo Flor (ID: 13)
+(13, 'https://res.cloudinary.com/duy4vkzet/image/upload/v1754931269/vrh0dg5zt2b1bdj9lktl.jpg', 'Top de mezclilla con diseño floral', 1, 1, '2024-03-20 10:30:00'),
+
+-- top malla engomada (ID: 14)
+(14, 'https://res.cloudinary.com/duy4vkzet/image/upload/v1754931368/mnne1kz2pfixfq4hvw8w.jpg', 'Top de malla engomada', 1, 1, '2024-03-20 10:30:00'),
+
+-- Top sin costuras (ID: 15)
+(15, 'https://res.cloudinary.com/duy4vkzet/image/upload/v1754931405/mthr4nqbnkziiw0rswl0.jpg', 'Top sin costuras cómodo', 1, 1, '2024-03-20 10:30:00'),
+
+-- Corset (ID: 16)
+(16, 'https://res.cloudinary.com/duy4vkzet/image/upload/v1754931550/oy6ryuetttmv0nqlyua7.jpg', 'Corset clásico ajustable', 1, 1, '2024-03-20 10:30:00'),
+
+-- Top con diseño (ID: 17)
+(17, 'https://res.cloudinary.com/duy4vkzet/image/upload/v1754931674/ao4hvwjk1xovbmjqtgdp.jpg', 'Top con diseño moderno', 1, 1, '2024-03-20 10:30:00'),
+
+-- Bra set animal print (ID: 18)
+(18, 'https://res.cloudinary.com/duy4vkzet/image/upload/v1754931748/aienqrp9edcoulznfupx.jpg', 'Conjunto bra con estampado animal', 1, 1, '2024-03-20 10:30:00'),
+
+-- Bra set transparente (ID: 19)
+(19, 'https://res.cloudinary.com/duy4vkzet/image/upload/v1754931816/zve2ukslnvqotk98isek.jpg', 'Conjunto bra transparente', 1, 1, '2024-03-20 10:30:00'),
+
+-- Top Doble forro (ID: 20)
+(20, 'https://res.cloudinary.com/duy4vkzet/image/upload/v1754931869/tenia10c2j0czrfzuehi.jpg', 'Top con doble forro', 1, 1, '2024-03-20 10:30:00'),
+
+-- Bra set V (ID: 21)
+(21, 'https://res.cloudinary.com/duy4vkzet/image/upload/v1754931967/z8qqhnjjmd7tjzpf9586.jpg', 'Conjunto bra con escote V', 1, 1, '2024-03-20 10:30:00'),
+
+-- Corset Mis (ID: 22)
+(22, 'https://res.cloudinary.com/duy4vkzet/image/upload/v1754932039/skpjbt4cvhvj3qykpfyu.jpg', 'Corset Miss especial', 1, 1, '2024-03-20 10:30:00'),
+
+-- Panti victorias secret (ID: 23)
+(23, 'https://res.cloudinary.com/duy4vkzet/image/upload/v1754932235/uv1ajkcwdiuxuw0m1upj.jpg', 'Panti estilo Victoria Secret', 1, 1, '2024-03-20 10:30:00'),
+
+-- Polos T-shirt en algodón seco (ID: 24)
+(24, 'https://res.cloudinary.com/duy4vkzet/image/upload/v1754932455/spqsag79wpubjdsya60f.jpg', 'Polo de algodón seco transpirable', 1, 1, '2024-03-20 10:30:00'),
+
+-- top descontado (ID: 25)
+(25, 'https://res.cloudinary.com/duy4vkzet/image/upload/v1754935892/efoxqprjydu9elf1tmle.jpg', 'Top con descuento especial', 1, 1, '2024-03-20 10:30:00'),
+
+-- Top tipo bra (ID: 26)
+(26, 'https://res.cloudinary.com/duy4vkzet/image/upload/v1754935920/aey8xiqocafs33atccvp.jpg', 'Top estilo bra deportivo', 1, 1, '2024-03-20 10:30:00'),
+
+-- top reductor (ID: 27)
+(27, 'https://res.cloudinary.com/duy4vkzet/image/upload/v1754935984/o5hridhryltafocptov8.jpg', 'Top con efecto reductor', 1, 1, '2024-03-20 10:30:00'),
+
+-- Top Fashion (ID: 28)
+(28, 'https://res.cloudinary.com/duy4vkzet/image/upload/v1754936218/attkpusayr21uxhgzvge.jpg', 'Top fashion moderno', 1, 1, '2024-03-20 10:30:00'),
+
+-- Top sweet baby (ID: 29)
+(29, 'https://res.cloudinary.com/duy4vkzet/image/upload/v1754936267/vyb9crzjcohamyfn9ri7.jpg', 'Top con estampado sweet baby', 1, 1, '2024-03-20 10:30:00'),
+
+-- Top con flores (ID: 30)
+(30, 'https://res.cloudinary.com/duy4vkzet/image/upload/v1754936313/a4o0np2n6w2kubzmqjip.jpg', 'Top decorado con flores', 1, 1, '2024-03-20 10:30:00');
 
 -- ===========================================
 -- INSERTAR ÓRDENES
 -- ===========================================
 INSERT INTO Ordenes (UserId, NumeroOrden, Fecha, Subtotal, Itebis, Total, Estado) VALUES
-(2, 'ORD-2024-001', '2024-03-20', 79.98, 14.40, 94.38, 'Entregado'),
-(3, 'ORD-2024-002', '2024-03-22', 49.99, 9.00, 58.99, 'Enviado'),
-(4, 'ORD-2024-003', '2024-03-25', 129.99, 23.40, 153.39, 'Confirmado'),
-(5, 'ORD-2024-004', '2024-03-28', 89.99, 16.20, 106.19, 'Pendiente'),
-(6, 'ORD-2024-005', '2024-04-01', 164.97, 29.69, 194.66, 'Entregado'),
-(7, 'ORD-2024-006', '2024-04-03', 39.99, 7.20, 47.19, 'Enviado'),
-(8, 'ORD-2024-007', '2024-04-05', 109.98, 19.80, 129.78, 'Confirmado'),
-(9, 'ORD-2024-008', '2024-04-08', 59.99, 10.80, 70.79, 'Pendiente'),
-(10, 'ORD-2024-009', '2024-04-10', 199.98, 36.00, 235.98, 'Entregado'),
-(2, 'ORD-2024-010', '2024-04-12', 34.99, 6.30, 41.29, 'Enviado');
+(2, 'ORD-2024-001', '2024-03-20', 1350.00, 243.00, 1593.00, 'Entregado'),
+(3, 'ORD-2024-002', '2024-03-22', 600.00, 108.00, 708.00, 'Enviado'),
+(4, 'ORD-2024-003', '2024-03-25', 650.00, 117.00, 767.00, 'Confirmado'),
+(5, 'ORD-2024-004', '2024-03-28', 200.00, 36.00, 236.00, 'Pendiente'),
+(6, 'ORD-2024-005', '2024-04-01', 950.00, 171.00, 1121.00, 'Entregado'),
+(7, 'ORD-2024-006', '2024-04-03', 250.00, 45.00, 295.00, 'Enviado'),
+(8, 'ORD-2024-007', '2024-04-05', 1000.00, 180.00, 1180.00, 'Confirmado'),
+(9, 'ORD-2024-008', '2024-04-08', 650.00, 117.00, 767.00, 'Pendiente'),
+(10, 'ORD-2024-009', '2024-04-10', 700.00, 126.00, 826.00, 'Entregado'),
+(2, 'ORD-2024-010', '2024-04-12', 300.00, 54.00, 354.00, 'Enviado');
 
 -- ===========================================
 -- INSERTAR ITEMS DE ÓRDENES
 -- ===========================================
--- Orden 1: Juan Pérez - Camiseta Básica Blanca x2
+-- Orden 1: Juan Pérez - Bermudas x1 + Top con diamantes x1
 INSERT INTO Items (OrdenId, ProductoId, TallaId, Cantidad, Precio) VALUES
-(1, 1, 3, 2, 15.99), -- 2 camisetas M
-(1, 9, 36, 1, 19.99); -- 1 gorra
+(1, 1, 2, 1, 1000), -- 1 bermuda M
+(1, 9, 41, 1, 350); -- 1 top con diamantes
 
--- Orden 2: María García - Jeans Clásicos Azul
+-- Orden 2: María García - Pantalón corto jeans
 INSERT INTO Items (OrdenId, ProductoId, TallaId, Cantidad, Precio) VALUES
-(2, 3, 8, 1, 49.99); -- 1 jeans talla 32
+(2, 3, 6, 1, 600); -- 1 pantalón corto jeans M
 
--- Orden 3: Carlos Rodríguez - Chaqueta Cuero Negra
+-- Orden 3: Carlos Rodríguez - Pantalón negro largo
 INSERT INTO Items (OrdenId, ProductoId, TallaId, Cantidad, Precio) VALUES
-(3, 6, 18, 1, 129.99); -- 1 chaqueta L
+(3, 4, 9, 1, 650); -- 1 pantalón negro L
 
--- Orden 4: Ana López - Zapatillas Deportivas Blancas
+-- Orden 4: Ana López - Corset
 INSERT INTO Items (OrdenId, ProductoId, TallaId, Cantidad, Precio) VALUES
-(4, 7, 23, 1, 89.99); -- 1 zapatillas talla 39
+(4, 16, 47, 1, 200); -- 1 corset
 
 -- Orden 5: Pedro Martínez - Varios productos
 INSERT INTO Items (OrdenId, ProductoId, TallaId, Cantidad, Precio) VALUES
-(5, 2, 6, 1, 24.99), -- Camiseta estampada M
-(5, 10, 37, 1, 34.99), -- Sudadera M
-(5, 11, 40, 1, 29.99); -- Camiseta polo L
+(5, 12, 43, 1, 350), -- Top jeans tornasol
+(5, 28, 59, 1, 250), -- Top fashion
+(5, 24, 55, 1, 350); -- Polo algodón
 
--- Orden 6: Laura Sánchez - Bolso de Mano Negro
+-- Orden 6: Laura Sánchez - Top tipo bra
 INSERT INTO Items (OrdenId, ProductoId, TallaId, Cantidad, Precio) VALUES
-(6, 8, 35, 1, 39.99); -- 1 bolso
+(6, 26, 57, 1, 250); -- 1 top tipo bra
 
--- Orden 7: Miguel Torres - Vestido y Blusa
+-- Orden 7: Miguel Torres - Bra set y Enterizo
 INSERT INTO Items (OrdenId, ProductoId, TallaId, Cantidad, Precio) VALUES
-(7, 5, 14, 1, 79.99), -- Vestido M
-(7, 14, 49, 1, 29.99); -- Blusa M
+(7, 18, 49, 1, 400), -- Bra set animal print
+(7, 5, 17, 1, 600); -- Enterizo corto
 
--- Orden 8: Isabel Ramírez - Pantalón Chino
+-- Orden 8: Isabel Ramírez - Conjunto
 INSERT INTO Items (OrdenId, ProductoId, TallaId, Cantidad, Precio) VALUES
-(8, 13, 44, 1, 59.99); -- Pantalón talla 32
+(8, 6, 21, 1, 650); -- Conjunto M
 
--- Orden 9: David González - Tenis y Sudadera
+-- Orden 9: David González - Top con flores y Polo
 INSERT INTO Items (OrdenId, ProductoId, TallaId, Cantidad, Precio) VALUES
-(9, 15, 52, 1, 69.99), -- Tenis talla 38
-(9, 10, 38, 1, 34.99); -- Sudadera L
+(9, 30, 61, 1, 350), -- Top con flores
+(9, 24, 55, 1, 350); -- Polo algodón
 
--- Orden 10: Juan Pérez - Sudadera
+-- Orden 10: Juan Pérez - Top reductor
 INSERT INTO Items (OrdenId, ProductoId, TallaId, Cantidad, Precio) VALUES
-(10, 10, 39, 1, 34.99); -- Sudadera XL
+(10, 27, 58, 1, 300); -- Top reductor
 
 -- ===========================================
 -- INSERTAR PAGOS
 -- ===========================================
 INSERT INTO Pagos (OrdenId, MetodoPago, Monto, Estado, FechaPago, NumeroTransaccion, DatosPago) VALUES
-(1, 'TarjetaCredito', 94.38, 'Completado', '2024-03-20 10:30:00', 'TXN-001-2024', 'Visa **** 1234'),
-(2, 'PayPal', 58.99, 'Completado', '2024-03-22 14:15:00', 'PP-002-2024', 'PayPal: maria.garcia@email.com'),
-(3, 'TarjetaCredito', 153.39, 'Completado', '2024-03-25 09:45:00', 'TXN-003-2024', 'MasterCard **** 5678'),
-(4, 'Transferencia', 106.19, 'Pendiente', NULL, NULL, 'Cuenta: 1234567890'),
-(5, 'TarjetaCredito', 194.66, 'Completado', '2024-04-01 16:20:00', 'TXN-005-2024', 'Visa **** 9012'),
-(6, 'Efectivo', 47.19, 'Completado', '2024-04-03 11:10:00', 'EF-006-2024', 'Pago en tienda'),
-(7, 'TarjetaCredito', 129.78, 'Completado', '2024-04-05 13:25:00', 'TXN-007-2024', 'American Express **** 3456'),
-(8, 'PayPal', 70.79, 'Pendiente', NULL, 'PP-008-2024', 'PayPal: isabel.ramirez@email.com'),
-(9, 'TarjetaCredito', 235.98, 'Completado', '2024-04-10 15:40:00', 'TXN-009-2024', 'Visa **** 7890'),
-(10, 'TarjetaCredito', 41.29, 'Completado', '2024-04-12 12:05:00', 'TXN-010-2024', 'MasterCard **** 1357');
+(1, 'TarjetaCredito', 1593.00, 'Completado', '2024-03-20 10:30:00', 'TXN-001-2024', 'Visa **** 1234'),
+(2, 'PayPal', 708.00, 'Completado', '2024-03-22 14:15:00', 'PP-002-2024', 'PayPal: maria.garcia@email.com'),
+(3, 'TarjetaCredito', 767.00, 'Completado', '2024-03-25 09:45:00', 'TXN-003-2024', 'MasterCard **** 5678'),
+(4, 'Transferencia', 236.00, 'Pendiente', NULL, NULL, 'Cuenta: 1234567890'),
+(5, 'TarjetaCredito', 1121.00, 'Completado', '2024-04-01 16:20:00', 'TXN-005-2024', 'Visa **** 9012'),
+(6, 'Efectivo', 295.00, 'Completado', '2024-04-03 11:10:00', 'EF-006-2024', 'Pago en tienda'),
+(7, 'TarjetaCredito', 1180.00, 'Completado', '2024-04-05 13:25:00', 'TXN-007-2024', 'American Express **** 3456'),
+(8, 'PayPal', 767.00, 'Pendiente', NULL, 'PP-008-2024', 'PayPal: isabel.ramirez@email.com'),
+(9, 'TarjetaCredito', 826.00, 'Completado', '2024-04-10 15:40:00', 'TXN-009-2024', 'Visa **** 7890'),
+(10, 'TarjetaCredito', 354.00, 'Completado', '2024-04-12 12:05:00', 'TXN-010-2024', 'MasterCard **** 1357');
 
 -- ===========================================
 -- INSERTAR DATOS DE ENVÍO
@@ -227,8 +291,10 @@ PRINT '- 3 roles';
 PRINT '- 10 usuarios';
 PRINT '- 5 categorías';
 PRINT '- 5 géneros';
-PRINT '- 15 productos con tallas';
+PRINT '- 30 productos con imágenes reales';
+PRINT '- Tallas configuradas para todos los productos';
+PRINT '- 22 imágenes de productos de Cloudinary';
 PRINT '- 10 órdenes completas';
-PRINT '- 18 items de órdenes';
+PRINT '- 15 items de órdenes';
 PRINT '- 10 registros de pagos';
 PRINT '- 10 registros de datos de envío';

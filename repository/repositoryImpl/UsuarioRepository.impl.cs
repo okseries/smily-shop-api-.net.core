@@ -15,8 +15,17 @@ public class UsuarioRepository : IUsuarioRepository
 
     public async Task AddAsync(Usuario usuario)
     {
-         usuario.Password = BCrypt.Net.BCrypt.HashPassword(usuario.Password);
-         _context.Usuarios.Add(usuario);
+        // Asignar rol por defecto (2 = Cliente/Usuario) si no se especificó
+        if (usuario.RoleId == 0)
+        {
+            usuario.RoleId = 2;
+        }
+        
+        // Encriptar la contraseña
+        usuario.Password = BCrypt.Net.BCrypt.HashPassword(usuario.Password);
+        
+        // Agregar usuario a la base de datos
+        _context.Usuarios.Add(usuario);
         await _context.SaveChangesAsync();
     }
 public async Task<LoginResponse> GetByEmailAndPasswordAsync(LoginRequest loginRequest)

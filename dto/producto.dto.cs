@@ -1,3 +1,5 @@
+using Tienda_Online.DTOs;
+
 public class ProductoDto
     {
         public int Id { get; set; }
@@ -13,6 +15,7 @@ public class ProductoDto
         public int GeneroId { get; set; }
         public string GeneroNombre { get; set; } = null!;
         public List<ProductoTallaDto>? Tallas { get; set; }
+        public List<ProductoImagenDto>? Imagenes { get; set; }
     }
 
     public class CreateProductoDto

@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using Tienda_Online.DTOs;
 
 public class ProductoRepository : IProductoRepository
 {
@@ -14,6 +15,7 @@ public class ProductoRepository : IProductoRepository
         return await _context.Productos
             .Include(p => p.Categoria)
             .Include(p => p.Genero)
+            .Include(p => p.ProductoImagenes)
             .Select(p => new ProductoDto
             {
                 Id = p.Id,
@@ -27,7 +29,17 @@ public class ProductoRepository : IProductoRepository
                 CategoriaId = p.CategoriaId,
                 CategoriaNombre = p.Categoria != null ? p.Categoria.Nombre : string.Empty,
                 GeneroId = p.GeneroId,
-                GeneroNombre = p.Genero != null ? p.Genero.Nombre : string.Empty
+                GeneroNombre = p.Genero != null ? p.Genero.Nombre : string.Empty,
+                Imagenes = p.ProductoImagenes.OrderBy(pi => pi.Orden).Select(pi => new ProductoImagenDto
+                {
+                    Id = pi.Id,
+                    Url = pi.Url,
+                    AltText = pi.AltText,
+                    EsPrincipal = pi.EsPrincipal,
+                    Orden = pi.Orden,
+                    CreatedAt = pi.CreatedAt,
+                    ProductoId = pi.ProductoId
+                }).ToList()
             })
             .ToListAsync();
     }
@@ -37,6 +49,7 @@ public class ProductoRepository : IProductoRepository
         return await _context.Productos
             .Include(p => p.Categoria)
             .Include(p => p.Genero)
+            .Include(p => p.ProductoImagenes)
             .Where(p => p.GeneroId == generoId)
             .Select(p => new ProductoDto
             {
@@ -51,7 +64,17 @@ public class ProductoRepository : IProductoRepository
                 CategoriaId = p.CategoriaId,
                 CategoriaNombre = p.Categoria != null ? p.Categoria.Nombre : string.Empty,
                 GeneroId = p.GeneroId,
-                GeneroNombre = p.Genero != null ? p.Genero.Nombre : string.Empty
+                GeneroNombre = p.Genero != null ? p.Genero.Nombre : string.Empty,
+                Imagenes = p.ProductoImagenes.OrderBy(pi => pi.Orden).Select(pi => new ProductoImagenDto
+                {
+                    Id = pi.Id,
+                    Url = pi.Url,
+                    AltText = pi.AltText,
+                    EsPrincipal = pi.EsPrincipal,
+                    Orden = pi.Orden,
+                    CreatedAt = pi.CreatedAt,
+                    ProductoId = pi.ProductoId
+                }).ToList()
             })
             .ToListAsync();
     }
@@ -61,6 +84,7 @@ public class ProductoRepository : IProductoRepository
         return await _context.Productos
             .Include(p => p.Categoria)
             .Include(p => p.Genero)
+            .Include(p => p.ProductoImagenes)
             .Where(p => p.CategoriaId == categoriaId)
             .Select(p => new ProductoDto
             {
@@ -75,7 +99,17 @@ public class ProductoRepository : IProductoRepository
                 CategoriaId = p.CategoriaId,
                 CategoriaNombre = p.Categoria != null ? p.Categoria.Nombre : string.Empty,
                 GeneroId = p.GeneroId,
-                GeneroNombre = p.Genero != null ? p.Genero.Nombre : string.Empty
+                GeneroNombre = p.Genero != null ? p.Genero.Nombre : string.Empty,
+                Imagenes = p.ProductoImagenes.OrderBy(pi => pi.Orden).Select(pi => new ProductoImagenDto
+                {
+                    Id = pi.Id,
+                    Url = pi.Url,
+                    AltText = pi.AltText,
+                    EsPrincipal = pi.EsPrincipal,
+                    Orden = pi.Orden,
+                    CreatedAt = pi.CreatedAt,
+                    ProductoId = pi.ProductoId
+                }).ToList()
             })
             .ToListAsync();
     }
@@ -86,6 +120,7 @@ public class ProductoRepository : IProductoRepository
             .Include(p => p.Categoria)
             .Include(p => p.Genero)
             .Include(p => p.ProductoTallas)
+            .Include(p => p.ProductoImagenes)
             .Where(p => p.Id == id)
             .Select(p => new ProductoDto
             {
@@ -106,6 +141,16 @@ public class ProductoRepository : IProductoRepository
                     Id = pt.Id,
                     Talla = pt.Talla,
                     Stock = pt.Stock
+                }).ToList(),
+                Imagenes = p.ProductoImagenes.OrderBy(pi => pi.Orden).Select(pi => new ProductoImagenDto
+                {
+                    Id = pi.Id,
+                    Url = pi.Url,
+                    AltText = pi.AltText,
+                    EsPrincipal = pi.EsPrincipal,
+                    Orden = pi.Orden,
+                    CreatedAt = pi.CreatedAt,
+                    ProductoId = pi.ProductoId
                 }).ToList()
             })
             .FirstOrDefaultAsync();

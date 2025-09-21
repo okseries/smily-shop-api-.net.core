@@ -19,4 +19,5 @@ public class Producto
         // Relación
         public ICollection<ProductoTalla> ProductoTallas { get; set; } = [];
         public ICollection<Item> Items { get; set; } = [];
+        public ICollection<ProductoImagen> ProductoImagenes { get; set; } = [];
     }

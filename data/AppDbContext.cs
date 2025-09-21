@@ -10,6 +10,7 @@ public class AppDbContext : DbContext
         // Ejemplo de entidades adicionales:
         public DbSet<Categoria> Categorias { get; set; }
         public DbSet<Producto> Productos { get; set; }
+        public DbSet<ProductoImagen> ProductoImagenes { get; set; }
         public DbSet<Usuario> Usuarios { get; set; }
         public DbSet<Orden> Ordenes { get; set; }
         public DbSet<Item> Items { get; set; }
@@ -72,6 +73,19 @@ public class AppDbContext : DbContext
             .HasOne(o => o.DatosEnvio)
             .WithOne(d => d.Orden)
             .HasForeignKey<DatosEnvio>(d => d.OrdenId);
+
+        // Configuración para ProductoImagen
+        modelBuilder.Entity<ProductoImagen>()
+            .Property(pi => pi.Url)
+            .HasMaxLength(500);
+
+        modelBuilder.Entity<ProductoImagen>()
+            .Property(pi => pi.AltText)
+            .HasMaxLength(200);
+
+        modelBuilder.Entity<ProductoImagen>()
+            .HasIndex(pi => new { pi.ProductoId, pi.Orden })
+            .IsUnique();
     }
     }
 

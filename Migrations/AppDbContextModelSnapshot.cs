@@ -268,6 +268,43 @@ namespace tienda_linea.Migrations
                     b.ToTable("Productos");
                 });
 
+            modelBuilder.Entity("ProductoImagen", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("AltText")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("EsPrincipal")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("Orden")
+                        .HasColumnType("int");
+
+                    b.Property<int>("ProductoId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Url")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ProductoId", "Orden")
+                        .IsUnique();
+
+                    b.ToTable("ProductoImagenes");
+                });
+
             modelBuilder.Entity("ProductoTalla", b =>
                 {
                     b.Property<int>("Id")
@@ -426,6 +463,17 @@ namespace tienda_linea.Migrations
                     b.Navigation("Genero");
                 });
 
+            modelBuilder.Entity("ProductoImagen", b =>
+                {
+                    b.HasOne("Producto", "Producto")
+                        .WithMany("ProductoImagenes")
+                        .HasForeignKey("ProductoId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Producto");
+                });
+
             modelBuilder.Entity("ProductoTalla", b =>
                 {
                     b.HasOne("Producto", "Producto")
@@ -470,6 +518,8 @@ namespace tienda_linea.Migrations
             modelBuilder.Entity("Producto", b =>
                 {
                     b.Navigation("Items");
+
+                    b.Navigation("ProductoImagenes");
 
                     b.Navigation("ProductoTallas");
                 });
