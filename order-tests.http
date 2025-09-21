@@ -1,0 +1,95 @@
+### Crear una nueva orden
+POST http://localhost:5100/api/Orden
+Content-Type: application/json
+
+{
+  "usuarioId": 1,
+  "items": [
+    {
+      "productoId": 1,
+      "productoTallaId": 1,
+      "cantidad": 2,
+      "precio": 25.99
+    },
+    {
+      "productoId": 2,
+      "productoTallaId": 3,
+      "cantidad": 1,
+      "precio": 45.50
+    }
+  ],
+  "pago": {
+    "metodoPago": "TarjetaCredito",
+    "datosPago": "Visa **** 1234",
+    "numeroTransaccion": "TXN123456789"
+  },
+  "datosEnvio": {
+    "nombre": "Juan Pérez",
+    "telefono": "+1234567890",
+    "direccion": "Calle Principal 123",
+    "ciudad": "Ciudad Ejemplo",
+    "codigoPostal": "12345",
+    "notas": "Entregar en horario de oficina"
+  }
+}
+
+### Obtener todas las órdenes
+GET http://localhost:5100/api/Orden
+
+### Obtener orden por ID
+GET http://localhost:5100/api/Orden/1
+
+### Obtener órdenes por usuario
+GET http://localhost:5100/api/Orden/usuario/1
+
+### Actualizar estado de orden
+PUT http://localhost:5100/api/Orden/1/estado
+Content-Type: application/json
+
+{
+  "estado": "Enviado"
+}
+
+### Eliminar orden
+DELETE http://localhost:5100/api/Orden/1
+
+### Ejemplo de orden con múltiples items y diferentes tallas
+POST http://localhost:5100/api/Orden
+Content-Type: application/json
+
+{
+  "usuarioId": 2,
+  "items": [
+    {
+      "productoId": 1,
+      "productoTallaId": 1,
+      "cantidad": 1,
+      "precio": 29.99
+    },
+    {
+      "productoId": 1,
+      "productoTallaId": 2,
+      "cantidad": 1,
+      "precio": 29.99
+    },
+    {
+      "productoId": 3,
+      "productoTallaId": 5,
+      "cantidad": 3,
+      "precio": 15.99
+    }
+  ],
+  "pago": {
+    "metodoPago": "PayPal",
+    "datosPago": "PayPal: usuario@email.com",
+    "numeroTransaccion": "PP987654321"
+  },
+  "datosEnvio": {
+    "nombre": "María García",
+    "telefono": "+9876543210",
+    "direccion": "Avenida Central 456, Apt 3B",
+    "ciudad": "Otra Ciudad",
+    "codigoPostal": "54321",
+    "notas": "Dejar con el portero si no está"
+  }
+}

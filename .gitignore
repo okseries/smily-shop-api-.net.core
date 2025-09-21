@@ -1,0 +1,59 @@
+# Compilación
+bin/
+obj/
+out/
+
+# Archivos de usuario de Visual Studio / Rider
+*.user
+*.userosscache
+*.suo
+*.sln.docstates
+*.userprefs
+
+# Configuración de VS Code
+.vscode/
+
+# Archivos temporales
+*.tmp
+*.temp
+*.log
+
+# Dependencias de NuGet
+*.nupkg
+packages/
+*.snupkg
+
+# Archivos de lock de dependencias
+project.lock.json
+project.fragment.lock.json
+
+# Cache de NuGet
+.nuget/
+
+# Archivos de publicación
+publish/
+*.Publish.xml
+
+# Archivos generados por dotnet
+*.dbmdl
+*.bak
+*.ldf
+*.mdf
+
+# Migraciones automáticas (si no quieres trackearlas)
+# Migrations/
+
+# Archivos de IIS
+*.vspscc
+*.vssscc
+iisexpress/
+.vs/
+
+# Configuración local (no subir secretos)
+appsettings.Development.json
+appsettings.Local.json
+secrets.json
+
+# Logs
+Logs/
+*.log
