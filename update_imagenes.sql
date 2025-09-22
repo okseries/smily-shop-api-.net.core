@@ -1,8 +1,4 @@
--- Script de actualización para agregar imágenes faltantes a productos
--- Ejecutar después de tener la base de datos con productos creados
 
-USE tienda_linea;
-GO
 
 -- ===========================================
 -- AGREGAR IMÁGENES FALTANTES A PRODUCTOS

@@ -1,8 +1,6 @@
 -- Script SQL para insertar datos de prueba en la tienda online
 -- Ejecutar después de aplicar todas las migraciones
 
-USE tienda_linea;
-GO
 
 -- ===========================================
 -- INSERTAR ROLES

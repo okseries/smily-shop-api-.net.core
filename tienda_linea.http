@@ -1,6 +1,0 @@
-@tienda_linea_HostAddress = http://localhost:5100
-
-GET {{tienda_linea_HostAddress}}/weatherforecast/
-Accept: application/json
-
-###

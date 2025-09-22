@@ -2,8 +2,37 @@
 
 
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.IdentityModel.Tokens;
+using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
+
+// Configuración de autenticación JWT
+var jwtSettings = builder.Configuration.GetSection("Jwt");
+var secretKey = jwtSettings["SecretKey"];
+
+if (string.IsNullOrEmpty(secretKey))
+{
+    throw new InvalidOperationException("JWT SecretKey is not configured in appsettings.json");
+}
+
+builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+    .AddJwtBearer(options =>
+    {
+        options.TokenValidationParameters = new TokenValidationParameters
+        {
+            ValidateIssuer = true,
+            ValidateAudience = true,
+            ValidateLifetime = true,
+            ValidateIssuerSigningKey = true,
+            ValidIssuer = jwtSettings["Issuer"],
+            ValidAudience = jwtSettings["Audience"],
+            IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(secretKey))
+        };
+    });
+
+builder.Services.AddAuthorization();
 
 // Registra el service en el contenedor de dependencias para permitir su inyección en los controladores
 builder.Services.AddScoped<IUsuarioRepository, UsuarioRepository>();
@@ -52,6 +81,10 @@ if (app.Environment.IsDevelopment())
 
 // Habilita CORS globalmente para aceptar solicitudes de cualquier origen antes de mapear los controladores
 app.UseCors("AllowAll");
+
+// Agregar autenticación y autorización antes de mapear controladores
+app.UseAuthentication();
+app.UseAuthorization();
 
 // Habilita el mapeo de rutas para los controladores de la API
 app.MapControllers();
